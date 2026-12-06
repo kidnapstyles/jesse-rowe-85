@@ -33,11 +33,19 @@ const [first = site.name, ...rest] = site.name.split(' ');
     </div>
   </section>
 
-  <section class="work wrap" aria-labelledby="work-title">
-    <h2 id="work-title">Recent work</h2>
+  {videos.length > 0 && (
+    <section class="work wrap" aria-labelledby="work-title">
+      <h2 id="work-title">Recent work</h2>
+      <div class="work-grid">
+        {videos.map((v) => <VideoCard video={v} />)}
+      </div>
+    </section>
+  )}
+
+  <section class="work wrap" aria-labelledby="projects-title">
+    <h2 id="projects-title">Current projects</h2>
     <div class="work-grid">
       {channels.map((c) => <ChannelCard channel={c} />)}
-      {videos.map((v) => <VideoCard video={v} />)}
     </div>
     <p class="more"><a href={href('/work/')}>See all work</a></p>
   </section>
