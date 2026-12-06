@@ -2,13 +2,14 @@
 import { Picture } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 
-interface Props { channel: CollectionEntry<'channels'>; }
-const c = Astro.props.channel.data;
+interface Props { channel: CollectionEntry<'channels'>; eager?: boolean; }
+const { channel, eager = false } = Astro.props;
+const c = channel.data;
 ---
 <article class="channel">
   <div class="frame">
     {c.image ? (
-      <Picture src={c.image} alt={c.imageAlt ?? ''} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 720, 1080]} sizes="(min-width: 60rem) 30rem, 100vw" width={1080} height={608} loading="lazy" decoding="async" />
+      <Picture src={c.image} alt={c.imageAlt ?? ''} formats={['avif', 'webp']} fallbackFormat="webp" widths={[400, 640, 800]} sizes="(min-width: 44rem) 25rem, calc(100vw - 3rem)" width={800} height={450} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding={eager ? 'sync' : 'async'} />
     ) : (
       <span class="fallback" aria-hidden="true"><span>{c.platform}</span></span>
     )}

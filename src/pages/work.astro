@@ -34,7 +34,7 @@ const jsonLd = [breadcrumbs([
     <section aria-labelledby="projects-title">
       <h2 id="projects-title">Current projects</h2>
       <div class="grid">
-        {channels.map((c) => <ChannelCard channel={c} />)}
+        {channels.map((c, i) => <ChannelCard channel={c} eager={i === 0 && videos.length === 0} />)}
       </div>
     </section>
   </div>
