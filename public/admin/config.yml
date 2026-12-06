@@ -7,9 +7,10 @@ backend:
   base_url: https://YOUR-WORKER.workers.dev
 
 # Uploads go to src/assets/uploads so Astro can optimize them (AVIF/WebP, srcset).
-# Entries live two folders below src/, so this relative path works for every collection.
+# Each collection sets media_folder relative to its entries (they live in src/content/<name>/),
+# so the saved image path is ../../assets/uploads/<file>, which is what Astro's image() expects.
 media_folder: src/assets/uploads
-public_folder: ../../assets/uploads
+public_folder: /src/assets/uploads
 
 # Don't write empty optional fields (the site's content schemas reject null).
 output:
@@ -17,11 +18,11 @@ output:
 
 site_url: https://kidnapstyles.github.io/jesse-rowe-85/
 display_url: https://kidnapstyles.github.io/jesse-rowe-85/
-locale: en
 
 collections:
   - name: blog
     label: Blog posts
+    media_folder: ../../assets/uploads
     label_singular: Blog post
     folder: src/content/blog
     extension: md
@@ -32,7 +33,7 @@ collections:
     sortable_fields: [date, title]
     fields:
       - { name: title, label: Title, widget: string }
-      - { name: description, label: Description (shows in search results, max 200 characters), widget: text, pattern: ['^[\s\S]{1,200}$', 'Keep it under 200 characters.'] }
+      - { name: description, label: Description (shows in search results; aim for under 160 characters), widget: text, pattern: ['^[\s\S]{1,200}$', 'Keep it under 200 characters.'] }
       - { name: date, label: Publish date, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, picker_utc: true }
       - { name: updated, label: Last updated, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, picker_utc: true, required: false }
       - { name: cover, label: Cover image, widget: image, required: false, choose_url: false }
@@ -42,6 +43,7 @@ collections:
 
   - name: videos
     label: Videos
+    media_folder: ../../assets/uploads
     label_singular: Video
     folder: src/content/videos
     extension: json
@@ -53,7 +55,7 @@ collections:
       - { name: title, label: Title, widget: string }
       - { name: youtubeId, label: YouTube video ID, widget: string, hint: 'The 11 characters after v= in the video link, for example dQw4w9WgXcQ.', pattern: ['^[\w-]{11}$', 'A YouTube ID is exactly 11 characters.'] }
       - { name: kind, label: Type, widget: select, options: [News, Podcast, Entertainment, Social] }
-      - { name: description, label: Short description, widget: text, pattern: ['^[\s\S]{1,220}$', 'Keep it under 220 characters.'] }
+      - { name: description, label: Short description (one sentence), widget: text, pattern: ['^[\s\S]{1,220}$', 'Keep it under 220 characters.'] }
       - { name: duration, label: Length (for example 12:34), widget: string, required: false, pattern: ['^\d{1,2}(:\d{2}){1,2}$', 'Use a format like 12:34 or 1:02:03.'] }
       - { name: date, label: Date published, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, picker_utc: true, required: false }
       - { name: poster, label: Thumbnail, widget: image, required: false, choose_url: false }
@@ -64,6 +66,7 @@ collections:
 
   - name: channels
     label: Current projects
+    media_folder: ../../assets/uploads
     label_singular: Project
     folder: src/content/channels
     extension: json
@@ -75,7 +78,7 @@ collections:
       - { name: name, label: Name, widget: string }
       - { name: platform, label: Platform, widget: select, options: [YouTube, Vimeo, Other], default: YouTube }
       - { name: url, label: Link, widget: string, pattern: ['^https?://.+', 'Start the link with https://'] }
-      - { name: description, label: Short description (max 200 characters), widget: text, pattern: ['^[\s\S]{1,200}$', 'Keep it under 200 characters.'] }
+      - { name: description, label: Short description (one or two sentences), widget: text, pattern: ['^[\s\S]{1,200}$', 'Keep it under 200 characters.'] }
       - { name: role, label: Your role (for example Co-host or Editor), widget: string, required: false }
       - { name: image, label: Thumbnail, widget: image, required: false, choose_url: false }
       - { name: imageAlt, label: Thumbnail description (required if there is a thumbnail), widget: string, required: false }
@@ -83,6 +86,7 @@ collections:
 
   - name: pages
     label: Pages
+    media_folder: ../../assets/uploads
     files:
       - name: about
         label: About
@@ -90,7 +94,7 @@ collections:
         format: yaml-frontmatter
         fields:
           - { name: title, label: Page title, widget: string }
-          - { name: description, label: Description (shows in search results, max 170 characters), widget: text, pattern: ['^[\s\S]{1,170}$', 'Keep it under 170 characters.'] }
+          - { name: description, label: Description (shows in search results; aim for under 160 characters), widget: text, pattern: ['^[\s\S]{1,170}$', 'Keep it under 170 characters.'] }
           - { name: heading, label: Big heading, widget: string, required: false }
           - { name: image, label: Photo, widget: image, required: false, choose_url: false }
           - { name: imageAlt, label: Photo description (required if there is a photo), widget: string, required: false }
@@ -101,12 +105,13 @@ collections:
         format: yaml-frontmatter
         fields:
           - { name: title, label: Page title, widget: string }
-          - { name: description, label: Description (shows in search results, max 170 characters), widget: text, pattern: ['^[\s\S]{1,170}$', 'Keep it under 170 characters.'] }
+          - { name: description, label: Description (shows in search results; aim for under 160 characters), widget: text, pattern: ['^[\s\S]{1,170}$', 'Keep it under 170 characters.'] }
           - { name: heading, label: Big heading, widget: string, required: false }
           - { name: body, label: Body, widget: markdown }
 
   - name: settings
     label: Site settings
+    media_folder: ../../assets/uploads
     files:
       - name: site
         label: Navigation, footer and SEO
@@ -115,7 +120,7 @@ collections:
         fields:
           - { name: name, label: Your name, widget: string }
           - { name: tagline, label: Tagline (home page), widget: text }
-          - { name: description, label: Site description (default for search results, max 170 characters), widget: text, pattern: ['^[\s\S]{1,170}$', 'Keep it under 170 characters.'] }
+          - { name: description, label: Site description (default for search results; aim for under 160 characters), widget: text, pattern: ['^[\s\S]{1,170}$', 'Keep it under 170 characters.'] }
           - { name: email, label: Contact email, widget: string, pattern: ['^[^@\s]+@[^@\s]+\.[^@\s]+$', 'Enter a valid email address.'] }
           - label: Navigation
             name: nav

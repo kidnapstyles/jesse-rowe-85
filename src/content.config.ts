@@ -11,7 +11,7 @@ const settings = defineCollection({
     z.object({
       name: z.string(),
       tagline: z.string(),
-      description: z.string().max(170),
+      description: z.string(),
       email: z.email(),
       nav: z.array(link).min(1),
       footer: z.object({ text: z.string(), links: z.array(link).default([]) }),
@@ -31,7 +31,7 @@ const pages = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      description: z.string().max(170),
+      description: z.string(),
       heading: z.string().optional(),
       image: image().optional(),
       imageAlt: z.string().optional(),
@@ -45,7 +45,7 @@ const blog = defineCollection({
     z
       .object({
         title: z.string(),
-        description: z.string().max(200),
+        description: z.string(),
         date: z.coerce.date(),
         updated: z.coerce.date().optional(),
         cover: image().optional(),
@@ -64,7 +64,7 @@ const channels = defineCollection({
         name: z.string(),
         platform: z.enum(['YouTube', 'Vimeo', 'Other']).default('YouTube'),
         url: z.url(),
-        description: z.string().max(200),
+        description: z.string(),
         role: z.string().optional(),
         image: image().optional(),
         imageAlt: z.string().optional(),
@@ -82,7 +82,7 @@ const videos = defineCollection({
         title: z.string(),
         youtubeId: z.string().regex(/^[\w-]{11}$/, 'YouTube IDs are 11 characters'),
         kind: z.enum(['News', 'Podcast', 'Entertainment', 'Social']),
-        description: z.string().max(220),
+        description: z.string(),
         duration: z.string().regex(/^\d{1,2}(:\d{2}){1,2}$/).optional(),
         date: z.coerce.date().optional(),
         poster: image().optional(),
