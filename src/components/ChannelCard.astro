@@ -9,7 +9,7 @@ const c = channel.data;
 <article class="channel">
   <div class="frame">
     {c.image ? (
-      <Picture src={c.image} alt={c.imageAlt ?? ''} formats={['avif', 'webp']} fallbackFormat="webp" widths={[400, 640, 800]} sizes="(min-width: 44rem) 25rem, calc(100vw - 3rem)" width={800} height={450} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding={eager ? 'sync' : 'async'} />
+      <Picture src={c.image} alt={c.imageAlt ?? ''} formats={['avif', 'webp']} fallbackFormat="webp" widths={[400, 640, 800]} sizes="(min-width: 44rem) 25rem, calc(100vw - 3rem)" width={800} height={450} quality={32} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding={eager ? 'sync' : 'async'} />
     ) : (
       <span class="fallback" aria-hidden="true"><span>{c.platform}</span></span>
     )}
@@ -28,5 +28,5 @@ const c = channel.data;
   h3 a::after { content: ''; position: absolute; inset: 0; }
   h3 a:hover { text-decoration: underline; }
   .desc { color: var(--text-muted); margin-top: var(--space-2xs); max-width: 48ch; }
-  .role { font-style: italic; margin-top: var(--space-2xs); }
+  .role { margin-top: var(--space-xs); font-family: var(--font-display); font-weight: 600; font-size: var(--step--1); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
 </style>

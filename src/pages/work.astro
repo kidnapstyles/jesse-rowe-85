@@ -12,7 +12,7 @@ const site = await getSite();
 const videos = (await getCollection('videos')).sort((a, b) => a.data.order - b.data.order);
 const channels = (await getCollection('channels')).sort((a, b) => a.data.order - b.data.order);
 const lead = videos.length === 0 ? channels[0]?.data.image : undefined;
-const leadImg = lead ? await getImage({ src: lead, format: 'avif', widths: [400, 640, 800], width: 800, height: 450 }) : undefined;
+const leadImg = lead ? await getImage({ src: lead, format: 'avif', quality: 32, widths: [400, 640, 800], width: 800, height: 450 }) : undefined;
 const leadSrcset = leadImg?.srcSet.attribute;
 const jsonLd = [breadcrumbs([
   { name: 'Home', url: new URL(href('/'), Astro.site).href },
