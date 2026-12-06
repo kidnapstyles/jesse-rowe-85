@@ -75,7 +75,7 @@ collections:
     summary: '{{name}}'
     fields:
       - { name: name, label: Name, widget: string }
-      - { name: platform, label: Platform, widget: select, options: [YouTube, Vimeo, Other], default: YouTube }
+      - { name: platform, label: Platform, widget: select, options: [YouTube, Vimeo, Podcast, Other], default: YouTube }
       - { name: url, label: Link, widget: string, pattern: ['^https?://.+', 'Start the link with https://'] }
       - { name: description, label: Short description (one or two sentences), widget: text, pattern: ['^[\s\S]{1,200}$', 'Keep it under 200 characters.'] }
       - { name: role, label: Your role (for example Co-host or Editor), widget: string, required: false }

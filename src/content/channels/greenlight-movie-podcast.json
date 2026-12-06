@@ -1,0 +1,10 @@
+{
+  "name": "The Greenlight Movie Podcast",
+  "platform": "Podcast",
+  "url": "https://www.iheart.com/podcast/1333-the-greenlight-movie-podc-345494870",
+  "description": "A movie podcast from working screenwriters, where guests pitch \"this meets that\" movies from two random titles.",
+  "role": "Social video producer",
+  "image": "../../assets/uploads/greenlight-movie-podcast.jpg",
+  "imageAlt": "The Greenlight Movie Podcast cover: three laughing hosts at microphones on a magenta film-strip background, with the text \"A pod about movies from the people who write them\".",
+  "order": 2
+}

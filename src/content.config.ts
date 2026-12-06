@@ -62,7 +62,7 @@ const channels = defineCollection({
     z
       .object({
         name: z.string(),
-        platform: z.enum(['YouTube', 'Vimeo', 'Other']).default('YouTube'),
+        platform: z.enum(['YouTube', 'Vimeo', 'Podcast', 'Other']).default('YouTube'),
         url: z.url(),
         description: z.string(),
         role: z.string().optional(),
