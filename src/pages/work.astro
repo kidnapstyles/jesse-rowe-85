@@ -17,8 +17,10 @@ const jsonLd = [breadcrumbs([
 ---
 <BaseLayout title="Work" description={`Video editing and social content by ${site.name}: podcasts, news, and entertainment.`} jsonLd={jsonLd}>
   <div class="wrap page">
-    <h1>Work</h1>
-    <p class="lede">Shows and channels I work on.</p>
+    <header>
+      <h1>Work</h1>
+      <p class="lede">Shows and channels I work on.</p>
+    </header>
 
     <section aria-labelledby="channels-title">
       <h2 id="channels-title">Channels</h2>
@@ -42,5 +44,5 @@ const jsonLd = [breadcrumbs([
   .page { padding-block: var(--space-xl) var(--space-2xl); display: grid; gap: var(--space-xl); }
   .lede { font-size: var(--step-1); max-width: 40ch; color: var(--text-muted); margin-top: var(--space-xs); }
   h2 { margin-bottom: var(--space-l); }
-  .grid { display: grid; gap: var(--space-l) var(--space-m); grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+  .grid { display: grid; gap: var(--space-l) var(--space-m); grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
 </style>
