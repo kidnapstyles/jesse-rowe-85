@@ -10,13 +10,16 @@
     "dev": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
-    "lhci": "lhci autorun"
+    "lhci": "lhci autorun",
+    "prebuild": "node scripts/copy-cms.mjs",
+    "predev": "node scripts/copy-cms.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
     "@astrojs/markdown-remark": "^7.3.10",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.7",
+    "@sveltia/cms": "^5.6.2",
     "astro": "^7.4.14",
     "sharp": "^0.35.6",
     "typescript": "^6.0.3"

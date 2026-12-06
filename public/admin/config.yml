@@ -1,0 +1,155 @@
+# Sveltia CMS configuration. Edits are saved as commits to this repo, which redeploys the site.
+backend:
+  name: github
+  repo: kidnapstyles/jesse-rowe-85
+  branch: main
+  # Replace with your Cloudflare Worker URL (see docs/CMS-SETUP.md), then commit.
+  base_url: https://YOUR-WORKER.workers.dev
+
+# Uploads go to src/assets/uploads so Astro can optimize them (AVIF/WebP, srcset).
+# Entries live two folders below src/, so this relative path works for every collection.
+media_folder: src/assets/uploads
+public_folder: ../../assets/uploads
+
+# Don't write empty optional fields (the site's content schemas reject null).
+output:
+  omit_empty_optional_fields: true
+
+site_url: https://kidnapstyles.github.io/jesse-rowe-85/
+display_url: https://kidnapstyles.github.io/jesse-rowe-85/
+locale: en
+
+collections:
+  - name: blog
+    label: Blog posts
+    label_singular: Blog post
+    folder: src/content/blog
+    extension: md
+    format: yaml-frontmatter
+    create: true
+    slug: '{{slug}}'
+    summary: '{{title}} ({{date}})'
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: description, label: Description (shows in search results, max 200 characters), widget: text, pattern: ['^[\s\S]{1,200}$', 'Keep it under 200 characters.'] }
+      - { name: date, label: Publish date, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, picker_utc: true }
+      - { name: updated, label: Last updated, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, picker_utc: true, required: false }
+      - { name: cover, label: Cover image, widget: image, required: false, choose_url: false }
+      - { name: coverAlt, label: Cover image description (required if there is a cover image), widget: string, required: false }
+      - { name: draft, label: Draft (hidden from the site), widget: boolean, default: false }
+      - { name: body, label: Body, widget: markdown }
+
+  - name: videos
+    label: Videos
+    label_singular: Video
+    folder: src/content/videos
+    extension: json
+    format: json
+    create: true
+    slug: '{{slug}}'
+    summary: '{{title}}'
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: youtubeId, label: YouTube video ID, widget: string, hint: 'The 11 characters after v= in the video link, for example dQw4w9WgXcQ.', pattern: ['^[\w-]{11}$', 'A YouTube ID is exactly 11 characters.'] }
+      - { name: kind, label: Type, widget: select, options: [News, Podcast, Entertainment, Social] }
+      - { name: description, label: Short description, widget: text, pattern: ['^[\s\S]{1,220}$', 'Keep it under 220 characters.'] }
+      - { name: duration, label: Length (for example 12:34), widget: string, required: false, pattern: ['^\d{1,2}(:\d{2}){1,2}$', 'Use a format like 12:34 or 1:02:03.'] }
+      - { name: date, label: Date published, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, picker_utc: true, required: false }
+      - { name: poster, label: Thumbnail, widget: image, required: false, choose_url: false }
+      - { name: posterAlt, label: Thumbnail description (required if there is a thumbnail), widget: string, required: false }
+      - { name: channel, label: Project, widget: relation, collection: channels, search_fields: [name], value_field: '{{slug}}', display_fields: [name], required: false }
+      - { name: featured, label: Show on the home page, widget: boolean, default: false }
+      - { name: order, label: Sort order (lowest first), widget: number, value_type: int, default: 0 }
+
+  - name: channels
+    label: Current projects
+    label_singular: Project
+    folder: src/content/channels
+    extension: json
+    format: json
+    create: true
+    slug: '{{slug}}'
+    summary: '{{name}}'
+    fields:
+      - { name: name, label: Name, widget: string }
+      - { name: platform, label: Platform, widget: select, options: [YouTube, Vimeo, Other], default: YouTube }
+      - { name: url, label: Link, widget: string, pattern: ['^https?://.+', 'Start the link with https://'] }
+      - { name: description, label: Short description (max 200 characters), widget: text, pattern: ['^[\s\S]{1,200}$', 'Keep it under 200 characters.'] }
+      - { name: role, label: Your role (for example Co-host or Editor), widget: string, required: false }
+      - { name: image, label: Thumbnail, widget: image, required: false, choose_url: false }
+      - { name: imageAlt, label: Thumbnail description (required if there is a thumbnail), widget: string, required: false }
+      - { name: order, label: Sort order (lowest first), widget: number, value_type: int, default: 0 }
+
+  - name: pages
+    label: Pages
+    files:
+      - name: about
+        label: About
+        file: src/content/pages/about.md
+        format: yaml-frontmatter
+        fields:
+          - { name: title, label: Page title, widget: string }
+          - { name: description, label: Description (shows in search results, max 170 characters), widget: text, pattern: ['^[\s\S]{1,170}$', 'Keep it under 170 characters.'] }
+          - { name: heading, label: Big heading, widget: string, required: false }
+          - { name: image, label: Photo, widget: image, required: false, choose_url: false }
+          - { name: imageAlt, label: Photo description (required if there is a photo), widget: string, required: false }
+          - { name: body, label: Body, widget: markdown }
+      - name: contact
+        label: Contact
+        file: src/content/pages/contact.md
+        format: yaml-frontmatter
+        fields:
+          - { name: title, label: Page title, widget: string }
+          - { name: description, label: Description (shows in search results, max 170 characters), widget: text, pattern: ['^[\s\S]{1,170}$', 'Keep it under 170 characters.'] }
+          - { name: heading, label: Big heading, widget: string, required: false }
+          - { name: body, label: Body, widget: markdown }
+
+  - name: settings
+    label: Site settings
+    files:
+      - name: site
+        label: Navigation, footer and SEO
+        file: src/content/settings/site.json
+        format: json
+        fields:
+          - { name: name, label: Your name, widget: string }
+          - { name: tagline, label: Tagline (home page), widget: text }
+          - { name: description, label: Site description (default for search results, max 170 characters), widget: text, pattern: ['^[\s\S]{1,170}$', 'Keep it under 170 characters.'] }
+          - { name: email, label: Contact email, widget: string, pattern: ['^[^@\s]+@[^@\s]+\.[^@\s]+$', 'Enter a valid email address.'] }
+          - label: Navigation
+            name: nav
+            widget: list
+            summary: '{{fields.label}}'
+            fields:
+              - { name: label, label: Label, widget: string }
+              - { name: href, label: Link (for example /work/), widget: string }
+          - label: Footer
+            name: footer
+            widget: object
+            fields:
+              - { name: text, label: Footer text, widget: string }
+              - label: Footer links
+                name: links
+                widget: list
+                required: false
+                summary: '{{fields.label}}'
+                fields:
+                  - { name: label, label: Label, widget: string }
+                  - { name: href, label: Link, widget: string }
+          - label: Social and channel links
+            name: social
+            widget: list
+            required: false
+            summary: '{{fields.label}}'
+            fields:
+              - { name: label, label: Label, widget: string }
+              - { name: url, label: Link, widget: string, pattern: ['^https?://.+', 'Start the link with https://'] }
+          - label: Search and sharing defaults
+            name: seo
+            widget: object
+            fields:
+              - { name: defaultTitle, label: Home page title, widget: string }
+              - { name: defaultOgImage, label: Default share image (1200 x 630 works best), widget: image, choose_url: false }
+              - { name: defaultOgImageAlt, label: Share image description, widget: string }
+              - { name: twitterHandle, label: X / Twitter handle (optional), widget: string, required: false }

@@ -3,3 +3,5 @@ dist
 .astro
 .lighthouseci
 .env
+public/admin/sveltia-cms.js
+public/admin/chunks/
