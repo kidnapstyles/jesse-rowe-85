@@ -3,8 +3,7 @@ backend:
   name: github
   repo: kidnapstyles/jesse-rowe-85
   branch: main
-  # Replace with your Cloudflare Worker URL (see docs/CMS-SETUP.md), then commit.
-  base_url: https://YOUR-WORKER.workers.dev
+  base_url: https://sveltia-cms-auth.jessejasonrowe-eef.workers.dev
 
 # Uploads go to src/assets/uploads so Astro can optimize them (AVIF/WebP, srcset).
 # Each collection sets media_folder relative to its entries (they live in src/content/<name>/),
