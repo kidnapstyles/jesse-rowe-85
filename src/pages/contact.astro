@@ -1,0 +1,30 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSite, href } from '../lib/site';
+import { breadcrumbs } from '../lib/schema';
+
+const entry = await getEntry('pages', 'contact');
+if (!entry) throw new Error('Missing src/content/pages/contact.md');
+const { Content } = await render(entry);
+const site = await getSite();
+const d = entry.data;
+const mailto = `mailto:${site.email}?subject=${encodeURIComponent('Video project inquiry')}`;
+const jsonLd = [breadcrumbs([
+  { name: 'Home', url: new URL(href('/'), Astro.site).href },
+  { name: 'Contact', url: new URL(href('/contact/'), Astro.site).href },
+])];
+---
+<BaseLayout title={d.title} description={d.description} jsonLd={jsonLd}>
+  <div class="wrap page">
+    <h1>{d.heading ?? d.title}</h1>
+    <div class="prose"><Content /></div>
+    <p class="email"><a class="button" href={mailto}>Email {site.email}</a></p>
+  </div>
+</BaseLayout>
+<style>
+  .page { padding-block: var(--space-xl) var(--space-2xl); display: grid; gap: var(--space-l); justify-items: start; }
+  h1 { max-width: 16ch; }
+  .button { display: inline-block; padding: var(--space-xs) var(--space-m); background: var(--bone-100); color: var(--ink-900); font-family: var(--font-display); font-weight: 700; font-size: var(--step-0); text-decoration: none; border-radius: var(--radius-s); overflow-wrap: anywhere; }
+  .button:hover { background: var(--accent); color: var(--ink-900); }
+</style>

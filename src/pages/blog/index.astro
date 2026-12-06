@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSite, href, formatDate } from '../../lib/site';
+import { breadcrumbs } from '../../lib/schema';
+
+const site = await getSite();
+const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+const jsonLd = [breadcrumbs([
+  { name: 'Home', url: new URL(href('/'), Astro.site).href },
+  { name: 'Blog', url: new URL(href('/blog/'), Astro.site).href },
+])];
+---
+<BaseLayout title="Blog" description={`Notes on video editing, podcasts, and social content from ${site.name}.`} jsonLd={jsonLd}>
+  <div class="wrap page">
+    <h1>Blog</h1>
+    <p class="lede">Notes from the edit bay.</p>
+    {posts.length === 0 ? <p>No posts yet. Check back soon.</p> : (
+      <ul role="list" class="posts">
+        {posts.map((p) => (
+          <li>
+            <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
+            <div>
+              <h2><a href={href(`/blog/${p.id}/`)}>{p.data.title}</a></h2>
+              <p>{p.data.description}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</BaseLayout>
+<style>
+  .page { padding-block: var(--space-xl) var(--space-2xl); }
+  .lede { font-size: var(--step-1); color: var(--text-muted); margin-top: var(--space-xs); margin-bottom: var(--space-xl); }
+  .posts { display: grid; border-top: 1px solid var(--line); }
+  .posts li { display: grid; gap: var(--space-2xs) var(--space-l); padding-block: var(--space-m); border-bottom: 1px solid var(--line); }
+  @media (min-width: 48rem) { .posts li { grid-template-columns: 12rem 1fr; } }
+  time { color: var(--text-muted); font-family: var(--font-display); font-weight: 500; }
+  h2 { font-size: var(--step-2); }
+  h2 a { text-decoration: none; }
+  h2 a:hover { text-decoration: underline; }
+  .posts p { color: var(--text-muted); max-width: 56ch; margin-top: var(--space-2xs); }
+</style>

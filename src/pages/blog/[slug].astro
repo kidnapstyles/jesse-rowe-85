@@ -1,0 +1,50 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Picture, getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSite, href, formatDate } from '../../lib/site';
+import { blogPosting, breadcrumbs } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', (p) => !p.data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const site = await getSite();
+const d = post.data;
+const url = new URL(href(`/blog/${post.id}/`), Astro.site).href;
+const siteUrl = new URL(href('/'), Astro.site).href;
+const cover = d.cover ? await getImage({ src: d.cover, width: 1200, height: 630, fit: 'cover', format: 'jpeg' }) : undefined;
+const jsonLd = [
+  blogPosting({ title: d.title, description: d.description, url, published: d.date, modified: d.updated, image: cover ? new URL(cover.src, Astro.site).href : undefined, authorName: site.name, authorUrl: siteUrl, siteUrl }),
+  breadcrumbs([
+    { name: 'Home', url: siteUrl },
+    { name: 'Blog', url: new URL(href('/blog/'), Astro.site).href },
+    { name: d.title, url },
+  ]),
+];
+---
+<BaseLayout title={d.title} description={d.description} image={d.cover} imageAlt={d.coverAlt} type="article" published={d.date} modified={d.updated} jsonLd={jsonLd}>
+  <article class="wrap post">
+    <header>
+      <p class="back"><a href={href('/blog/')}>Back to blog</a></p>
+      <h1>{d.title}</h1>
+      <p class="meta">
+        <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time>
+        {d.updated && <span>, updated <time datetime={d.updated.toISOString()}>{formatDate(d.updated)}</time></span>}
+      </p>
+    </header>
+    {d.cover && (
+      <Picture class="cover" src={d.cover} alt={d.coverAlt ?? ''} formats={['avif', 'webp']} fallbackFormat="webp" widths={[640, 960, 1280]} sizes="(min-width: 60rem) 60rem, 100vw" loading="eager" fetchpriority="high" />
+    )}
+    <div class="prose"><Content /></div>
+  </article>
+</BaseLayout>
+<style>
+  .post { padding-block: var(--space-xl) var(--space-2xl); }
+  .back { font-family: var(--font-display); font-weight: 600; font-size: var(--step--1); margin-bottom: var(--space-m); }
+  h1 { max-width: 22ch; }
+  .meta { color: var(--text-muted); margin-top: var(--space-s); margin-bottom: var(--space-l); }
+  .post :global(.cover) { width: 100%; height: auto; border-radius: var(--radius-m); margin-bottom: var(--space-l); }
+</style>

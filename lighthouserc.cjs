@@ -1,7 +1,8 @@
 // Lighthouse CI: mobile profile (Lighthouse default), median of 3 runs, hard-fail assertions.
 const base = (process.env.BASE || '/').replace(/\/?$/, '/');
 const origin = 'http://localhost:4321';
-const paths = ['', ]; // extended in Phase 3 (blog index, a post, about, contact)
+// Every public page except the 404 (Lighthouse treats a 404 status as an error)
+const paths = ['', 'work/', 'blog/', 'blog/welcome-to-the-new-site/', 'about/', 'contact/'];
 
 module.exports = {
   ci: {

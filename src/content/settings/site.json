@@ -1,0 +1,23 @@
+{
+  "name": "Jesse Rowe",
+  "tagline": "Video editor and social content specialist, turning raw footage into stories for news, podcasts, and entertainment.",
+  "description": "Video editor and social content specialist for news, podcasts, and entertainment.",
+  "email": "jessejasonrowe@gmail.com",
+  "nav": [
+    { "label": "Work", "href": "/work/" },
+    { "label": "Blog", "href": "/blog/" },
+    { "label": "About", "href": "/about/" },
+    { "label": "Contact", "href": "/contact/" }
+  ],
+  "footer": {
+    "text": "Video editing and social content.",
+    "links": [{ "label": "RSS", "href": "/rss.xml" }]
+  },
+  "social": [{ "label": "The Deferred Collusion Podcast on YouTube", "url": "https://www.youtube.com/@DeferredCollusion" }],
+  "seo": {
+    "defaultTitle": "Jesse Rowe | Video Editor & Social Content Specialist",
+    "defaultOgImage": "../../assets/og-default.png",
+    "defaultOgImageAlt": "Jesse Rowe, video editor and social content specialist",
+    "twitterHandle": ""
+  }
+}

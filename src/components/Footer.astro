@@ -1,20 +1,20 @@
 ---
-import { site } from '../data/site';
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '');
+import { getSite, href } from '../lib/site';
+const site = await getSite();
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="wrap row">
-    <p>&copy; {year} {site.name}</p>
+    <p>&copy; {year} {site.name}. {site.footer.text}</p>
     <ul role="list">
       <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-      <li><a href={`${base}/rss.xml`}>RSS</a></li>
+      {site.footer.links.map((l) => <li><a href={href(l.href)}>{l.label}</a></li>)}
     </ul>
   </div>
 </footer>
 <style>
   .site-footer { margin-top: auto; border-top: 1px solid var(--line); padding-block: var(--space-m); color: var(--text-muted); font-size: var(--step--1); }
   .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-s); }
-  ul { display: flex; gap: var(--space-m); }
+  ul { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-m); }
   a { display: inline-block; padding-block: var(--space-2xs); }
 </style>

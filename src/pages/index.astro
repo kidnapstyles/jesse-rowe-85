@@ -1,28 +1,24 @@
 ---
-import { Picture } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { site } from '../data/site';
-import news from '../assets/work/news.png';
-import podcast from '../assets/work/podcast.png';
-import ent from '../assets/work/ent.png';
+import VideoCard from '../components/VideoCard.astro';
+import VideoScript from '../components/VideoScript.astro';
+import { getSite, href, formatDate } from '../lib/site';
+import { organization, website } from '../lib/schema';
 
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '');
-// Placeholder content. Phase 3 replaces this with typed content collections.
-const work = [
-  { title: 'Election night cold open', kind: 'News', duration: '1:48', img: news, alt: 'Abstract blue-grey frame with a safe-area outline and a stack of timeline clips.', href: '/work/' },
-  { title: 'Episode 112 cutdown for social', kind: 'Podcast', duration: '0:58', img: podcast, alt: 'Abstract plum frame with a safe-area outline and a stack of timeline clips.', href: '/work/' },
-  { title: 'Festival sizzle reel', kind: 'Entertainment', duration: '2:14', img: ent, alt: 'Abstract teal frame with a safe-area outline and a stack of timeline clips.', href: '/work/' },
+const site = await getSite();
+const siteUrl = new URL(href('/'), Astro.site).href;
+const videos = (await getCollection('videos')).filter((v) => v.data.featured).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+const jsonLd = [
+  organization({ name: site.name, url: siteUrl, email: site.email, sameAs: site.social.map((s) => s.url) }),
+  website({ name: site.name, url: siteUrl, description: site.description }),
 ];
-const posts = [
-  { title: 'Cutting a cold open when the story is still moving', date: '2026-11-18', summary: 'How I structure a news open when the facts change between the rough cut and air.', href: '/blog/' },
-  { title: 'Vertical cutdowns that keep the guest in frame', date: '2026-10-29', summary: 'Reframing long-form podcast video for social without losing the conversation.', href: '/blog/' },
-  { title: 'A pacing checklist for sizzle reels', date: '2026-10-07', summary: 'Five passes I make before a highlight reel leaves my timeline.', href: '/blog/' },
-];
-const fmt = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+const [first = site.name, ...rest] = site.name.split(' ');
 ---
-<BaseLayout>
+<BaseLayout jsonLd={jsonLd}>
   <section class="hero wrap" aria-labelledby="hero-title">
-    <h1 id="hero-title"><span>Jesse</span> <span>Rowe</span></h1>
+    <h1 id="hero-title"><span>{first}</span> <span>{rest.join(' ')}</span></h1>
     <p class="tagline">{site.tagline}</p>
     <div class="timeline" style="--stop: 71">
       <div class="ruler" aria-hidden="true"></div>
@@ -38,17 +34,9 @@ const fmt = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-US'
   <section class="work wrap" aria-labelledby="work-title">
     <h2 id="work-title">Recent work</h2>
     <div class="work-grid">
-      {work.map((w) => (
-        <article class="card">
-          <div class="frame">
-            <Picture src={w.img} alt={w.alt} formats={["avif", "webp"]} fallbackFormat="webp" widths={[480, 720, 1080, 1440]} sizes="(min-width: 60rem) 66vw, 100vw" width={1440} height={810} />
-            <span class="duration"><span class="visually-hidden">Duration </span>{w.duration}</span>
-          </div>
-          <h3><a href={`${base}${w.href}`}>{w.title}</a></h3>
-          <p>{w.kind}</p>
-        </article>
-      ))}
+      {videos.map((v) => <VideoCard video={v} />)}
     </div>
+    <p class="more"><a href={href('/work/')}>See all work</a></p>
   </section>
 
   <section class="writing wrap" aria-labelledby="writing-title">
@@ -56,10 +44,10 @@ const fmt = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-US'
     <ul role="list" class="posts">
       {posts.map((p) => (
         <li>
-          <time datetime={p.date}>{fmt(p.date)}</time>
+          <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
           <div>
-            <h3><a href={`${base}${p.href}`}>{p.title}</a></h3>
-            <p>{p.summary}</p>
+            <h3><a href={href(`/blog/${p.id}/`)}>{p.data.title}</a></h3>
+            <p>{p.data.description}</p>
           </div>
         </li>
       ))}
@@ -73,6 +61,7 @@ const fmt = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-US'
       <a class="button" href={`mailto:${site.email}`}>Email Jesse</a>
     </div>
   </section>
+  <VideoScript />
 </BaseLayout>
 
 <style>
@@ -107,20 +96,8 @@ const fmt = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-US'
 
   .work, .writing { padding-bottom: var(--space-2xl); }
   .work h2, .writing h2 { margin-bottom: var(--space-l); }
-  .work-grid { display: grid; gap: var(--space-l) var(--space-m); }
-  @media (min-width: 60rem) {
-    .work-grid { grid-template-columns: 2fr 1fr; }
-    .card:first-child { grid-row: span 2; }
-  }
-  .card { position: relative; }
-  .frame { position: relative; border-radius: var(--radius-m); overflow: hidden; background: var(--surface); aspect-ratio: 16 / 9; }
-  .frame :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .duration { position: absolute; right: var(--space-xs); bottom: var(--space-xs); padding: 0.1rem 0.5rem; background: var(--ink-900); color: var(--text); font-family: var(--font-display); font-weight: 600; font-size: var(--step--1); border-radius: var(--radius-s); }
-  .card h3 { margin-top: var(--space-s); }
-  .card h3 a { text-decoration: none; }
-  .card h3 a::after { content: ''; position: absolute; inset: 0; }
-  .card h3 a:hover { text-decoration: underline; }
-  .card p { color: var(--text-muted); }
+  .work-grid { display: grid; gap: var(--space-l) var(--space-m); grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+  .more { margin-top: var(--space-l); }
 
   .posts { display: grid; border-top: 1px solid var(--line); }
   .posts li { display: grid; gap: var(--space-2xs) var(--space-l); padding-block: var(--space-m); border-bottom: 1px solid var(--line); }
