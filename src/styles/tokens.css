@@ -1,0 +1,65 @@
+/* Design tokens: the single source of truth for color, type, spacing.
+   Palette: deep ink background, warm "bone" off-white text (never #fff), one violet marker accent. */
+:root {
+  color-scheme: dark;
+
+  /* Color */
+  --ink-900: #0d0f13;      /* page */
+  --ink-800: #14171d;      /* surface */
+  --ink-700: #1c2028;      /* raised */
+  --ink-600: #2a2f3a;      /* borders */
+  --bone-100: #ece7dc;     /* primary text, warm off-white */
+  --bone-300: #bdb8ad;     /* secondary text (AA on all inks) */
+  --bone-500: #8f8b82;     /* decorative only, never body text */
+  --paper: #e4ded0;        /* off-white panel (textured) */
+  --paper-ink: #17181c;    /* text on paper */
+  --marker: #b6a8ff;       /* accent: playhead, focus, links on hover */
+
+  --bg: var(--ink-900);
+  --surface: var(--ink-800);
+  --raised: var(--ink-700);
+  --line: var(--ink-600);
+  --text: var(--bone-100);
+  --text-muted: var(--bone-300);
+  --accent: var(--marker);
+
+  /* Type families */
+  --font-display: 'Archivo Display', 'Archivo Fallback', Arial, 'Helvetica Neue', sans-serif;
+  --font-text: 'Newsreader', 'Newsreader Fallback', 'Times New Roman', Georgia, serif;
+
+  /* Fluid type scale (1.25 ratio, 360px to 1280px viewports) */
+  --step--1: clamp(0.84rem, 0.82rem + 0.1vw, 0.9rem);
+  --step-0: clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);
+  --step-1: clamp(1.35rem, 1.26rem + 0.45vw, 1.6rem);
+  --step-2: clamp(1.7rem, 1.5rem + 1vw, 2.2rem);
+  --step-3: clamp(2.1rem, 1.7rem + 2vw, 3.1rem);
+  --step-4: clamp(2.6rem, 1.9rem + 3.5vw, 4.4rem);
+  --step-hero: clamp(4.5rem, 2rem + 17vw, 15rem);
+
+  --leading-tight: 0.92;
+  --leading-snug: 1.15;
+  --leading-body: 1.6;
+
+  /* Spacing (4px base) */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+  --space-3xl: 9rem;
+
+  /* Layout */
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --max-page: 80rem;
+  --measure: 66ch;
+
+  /* Shape + motion */
+  --radius-s: 2px;
+  --radius-m: 6px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-slow: 1400ms;
+}

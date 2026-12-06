@@ -1,0 +1,40 @@
+/* Self-hosted, Latin-subset WOFF2. Built by scripts/build-fonts.py */
+@font-face {
+  font-family: 'Archivo Display';
+  src: url('../assets/fonts/archivo-display.woff2') format('woff2');
+  font-weight: 500 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Newsreader';
+  src: url('../assets/fonts/newsreader-roman.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Newsreader';
+  src: url('../assets/fonts/newsreader-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+/* Metric-matched fallbacks so the swap causes no layout shift */
+@font-face {
+  font-family: 'Archivo Fallback';
+  src: local('Arial Bold'), local('Arial'), local('Liberation Sans Bold'), local('Liberation Sans');
+  font-weight: 500 800;
+  size-adjust: 75.5%;
+  ascent-override: 116%;
+  descent-override: 27.8%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Newsreader Fallback';
+  src: local('Times New Roman'), local('Liberation Serif'), local('Times');
+  size-adjust: 105%;
+  ascent-override: 70%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
