@@ -22,15 +22,11 @@ const [first = site.name, ...rest] = site.name.split(' ');
   <section class="hero wrap" aria-labelledby="hero-title">
     <h1 id="hero-title"><span>{first}</span> <span>{rest.join(' ')}</span></h1>
     <p class="tagline">{site.tagline}</p>
-    <div class="timeline" style="--stop: 71">
-      <div class="ruler" aria-hidden="true"></div>
-      <ul role="list" class="tracks" aria-label="Where I work">
-        <li style="--start: 0%; --w: 46%">News</li>
-        <li style="--start: 22%; --w: 58%">Podcasts</li>
-        <li style="--start: 9%; --w: 38%">Entertainment</li>
-      </ul>
-      <span class="playhead" aria-hidden="true"></span>
-    </div>
+    <ul role="list" class="tracks" aria-label="Where I work">
+      <li>News</li>
+      <li>Podcasts</li>
+      <li>Entertainment</li>
+    </ul>
   </section>
 
   {videos.length > 0 && (
@@ -76,7 +72,7 @@ const [first = site.name, ...rest] = site.name.split(' ');
 </BaseLayout>
 
 <style>
-  /* Hero: the name is the title card; a timeline is the one memorable device */
+  /* Hero: the name is the title card */
   .hero { padding-block: var(--space-xl) var(--space-2xl); display: grid; gap: var(--space-l); }
   h1 { font-size: clamp(5rem, 3rem + 18vw, 14rem); line-height: var(--leading-tight); letter-spacing: -0.01em; font-weight: 800; text-wrap: nowrap; }
   h1 span { display: block; }
@@ -85,25 +81,19 @@ const [first = site.name, ...rest] = site.name.split(' ');
     .hero { grid-template-columns: 1fr minmax(18rem, 26rem); align-items: end; }
     h1 { grid-column: 1; grid-row: 1; }
     .tagline { grid-column: 2; grid-row: 1; padding-bottom: 1.5rem; font-size: var(--step-1); }
-    .timeline { grid-column: 1 / -1; }
+    .tracks { grid-column: 1 / -1; }
   }
 
-  .timeline { position: relative; container-type: inline-size; overflow: hidden; padding-top: 2.25rem; margin-top: var(--space-m); }
-  .ruler {
-    position: absolute; inset: 0 0 auto 0; height: 1.75rem; border-bottom: 1px solid var(--bone-500);
-    background:
-      repeating-linear-gradient(to right, var(--bone-300) 0 1px, transparent 1px 8rem) bottom / 100% 1rem no-repeat,
-      repeating-linear-gradient(to right, var(--bone-500) 0 1px, transparent 1px 1rem) bottom / 100% 0.5rem no-repeat;
-  }
-  .tracks { display: grid; gap: var(--space-2xs); padding-top: var(--space-xs); }
+  .tracks { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2xs); }
   .tracks li {
-    margin-left: var(--start); width: max(var(--w), 9.5rem); max-width: calc(100% - var(--start));
-    padding: var(--space-2xs) var(--space-s); background: var(--raised); border: 1px solid var(--line);
-    border-radius: var(--radius-s); font-family: var(--font-display); font-weight: 600; font-size: var(--step-0);
+    padding: var(--space-2xs) var(--space-3xs); text-align: center;
+    background: var(--raised); border: 1px solid var(--line); border-radius: var(--radius-s);
+    font-family: var(--font-display); font-weight: 600; font-size: var(--step--1);
   }
-  .playhead { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; background: var(--accent); translate: calc(var(--stop) * 1cqw) 0; animation: scrub var(--dur-slow) var(--ease-out) 250ms backwards; will-change: transform; }
-  .playhead::before { content: ''; position: absolute; top: 0; left: -5px; width: 12px; height: 12px; background: var(--accent); clip-path: polygon(0 0, 100% 0, 50% 100%); }
-  @keyframes scrub { from { translate: 0 0; } }
+  @media (min-width: 40rem) {
+    .tracks { gap: var(--space-xs); }
+    .tracks li { padding: var(--space-xs) var(--space-s); font-size: var(--step-0); }
+  }
 
   .work, .writing { padding-bottom: var(--space-2xl); }
   .work h2, .writing h2 { margin-bottom: var(--space-l); }
