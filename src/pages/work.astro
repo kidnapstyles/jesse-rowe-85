@@ -4,18 +4,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import VideoCard from '../components/VideoCard.astro';
 import ChannelCard from '../components/ChannelCard.astro';
 import VideoScript from '../components/VideoScript.astro';
+import { getImage } from 'astro:assets';
 import { getSite, href } from '../lib/site';
 import { breadcrumbs } from '../lib/schema';
 
 const site = await getSite();
 const videos = (await getCollection('videos')).sort((a, b) => a.data.order - b.data.order);
 const channels = (await getCollection('channels')).sort((a, b) => a.data.order - b.data.order);
+const lead = videos.length === 0 ? channels[0]?.data.image : undefined;
+const leadImg = lead ? await getImage({ src: lead, format: 'avif', widths: [400, 640, 800], width: 800, height: 450 }) : undefined;
+const leadSrcset = leadImg?.srcSet.attribute;
 const jsonLd = [breadcrumbs([
   { name: 'Home', url: new URL(href('/'), Astro.site).href },
   { name: 'Work', url: new URL(href('/work/'), Astro.site).href },
 ])];
 ---
 <BaseLayout title="Work" description={`Video editing and social content by ${site.name}: podcasts, news, and entertainment.`} jsonLd={jsonLd}>
+  {leadSrcset && <link slot="head" rel="preload" as="image" type="image/avif" imagesrcset={leadSrcset} imagesizes="(min-width: 44rem) 25rem, calc(100vw - 3rem)" fetchpriority="high" />}
   <div class="wrap page">
     <header>
       <h1>Work</h1>
