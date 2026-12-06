@@ -58,15 +58,19 @@ const blog = defineCollection({
 /** Channels where the work lives (YouTube, etc.) */
 const channels = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/channels' }),
-  schema: z.object({
-    name: z.string(),
-    platform: z.enum(['YouTube', 'Vimeo', 'Other']).default('YouTube'),
-    url: z.url(),
-    handle: z.string().optional(),
-    description: z.string(),
-    role: z.string(),
-    order: z.number().default(0),
-  }),
+  schema: ({ image }) =>
+    z
+      .object({
+        name: z.string(),
+        platform: z.enum(['YouTube', 'Vimeo', 'Other']).default('YouTube'),
+        url: z.url(),
+        description: z.string().max(200),
+        role: z.string().optional(),
+        image: image().optional(),
+        imageAlt: z.string().optional(),
+        order: z.number().default(0),
+      })
+      .refine((c) => !c.image || !!c.imageAlt, { message: 'imageAlt is required when an image is set', path: ['imageAlt'] }),
 });
 
 /** Videos: played through a click-to-load YouTube facade (no third-party code until play) */

@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import VideoCard from '../components/VideoCard.astro';
+import ChannelCard from '../components/ChannelCard.astro';
 import VideoScript from '../components/VideoScript.astro';
 import { getSite, href, formatDate } from '../lib/site';
 import { organization, website } from '../lib/schema';
@@ -9,6 +10,7 @@ import { organization, website } from '../lib/schema';
 const site = await getSite();
 const siteUrl = new URL(href('/'), Astro.site).href;
 const videos = (await getCollection('videos')).filter((v) => v.data.featured).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+const channels = (await getCollection('channels')).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
 const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
 const jsonLd = [
   organization({ name: site.name, url: siteUrl, email: site.email, sameAs: site.social.map((s) => s.url) }),
@@ -34,6 +36,7 @@ const [first = site.name, ...rest] = site.name.split(' ');
   <section class="work wrap" aria-labelledby="work-title">
     <h2 id="work-title">Recent work</h2>
     <div class="work-grid">
+      {channels.map((c) => <ChannelCard channel={c} />)}
       {videos.map((v) => <VideoCard video={v} />)}
     </div>
     <p class="more"><a href={href('/work/')}>See all work</a></p>
@@ -61,7 +64,7 @@ const [first = site.name, ...rest] = site.name.split(' ');
       <a class="button" href={`mailto:${site.email}`}>Email Jesse</a>
     </div>
   </section>
-  <VideoScript />
+  {videos.length > 0 && <VideoScript />}
 </BaseLayout>
 
 <style>

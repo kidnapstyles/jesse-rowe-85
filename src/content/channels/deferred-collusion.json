@@ -2,8 +2,7 @@
   "name": "The Deferred Collusion Podcast",
   "platform": "YouTube",
   "url": "https://www.youtube.com/@DeferredCollusion",
-  "handle": "@DeferredCollusion",
-  "description": "A Dodgers podcast for the blue collar baseball fan, with new episodes every Tuesday.",
-  "role": "Co-host, with Branden Bullinger",
+  "description": "A Dodgers podcast for the blue collar baseball fan, co-hosted with Branden Bullinger.",
+  "role": "Co-host",
   "order": 1
 }
